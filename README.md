@@ -10,9 +10,13 @@ A bike rolls into the service bay with a customer complaint. Read the symptom, p
 - Correct part: **+10 points × current combo**.
 - Wrong part: **−3 seconds**, combo resets to ×1.
 - Every 4 correct picks: level up and **+2 seconds** (capped at 60).
+- Combo multiplier caps at **×5**, so scores stay readable.
+- Higher levels make wrong answers more plausible: distractors increasingly come from the same repair family as the real fault.
+- The results screen shows score, level, best combo, accuracy, bikes fixed, and a rank from TRAINEE to MASTER.
 - Keys `1`–`4` also answer.
-- Scores are saved to a **local leaderboard** (top 5, stored in the browser).
+- Scores are saved to a **local leaderboard** (top 5, stored in the browser); each run can be saved once.
 - Restart and leaderboard clear are one click each; no pop-up dialogs are used.
+- Layout is tuned to fit one screen on 390×844, 360×640, and 320×568 phones.
 
 ## Run it
 

@@ -33,10 +33,25 @@
   ];
 
   var STORE_KEY = "bengkelRushScores_v1";
+
+  var FAMILY = {
+    plug: ["plug", "battery", "wire", "pump", "filter"],
+    battery: ["battery", "plug", "wire", "bulb"],
+    chain: ["chain", "tire", "brake", "clutch"],
+    brake: ["brake", "tire", "chain"],
+    oil: ["oil", "filter", "rad", "plug"],
+    tire: ["tire", "brake", "chain"],
+    filter: ["filter", "oil", "plug", "pump"],
+    bulb: ["bulb", "battery", "wire"],
+    wire: ["wire", "battery", "bulb", "plug"],
+    pump: ["pump", "filter", "plug", "oil"],
+    clutch: ["clutch", "chain", "oil", "tire"],
+    rad: ["rad", "oil", "filter"]
+  };
   var el = {};
   var state = {
     running: false, locked: false, timeLeft: 60, score: 0, combo: 1, bestCombo: 1,
-    level: 1, correctCount: 0, lastFault: -1, answer: "", options: [],
+    level: 1, correctCount: 0, attempts: 0, lastFault: -1, answer: "", options: [],
     caseNumber: 0, saved: false,
     rafId: 0, lastTick: 0, feedbackTimer: 0
   };
@@ -111,9 +126,14 @@
     state.lastFault = index;
     state.answer = FAULTS[index].answer;
 
-    var distractors = PARTS.filter(function (p) { return p.id !== state.answer; });
-    state.options = shuffle(distractors).slice(0, 3).concat([partById(state.answer)]);
-    state.options = shuffle(state.options);
+    var family = (FAMILY[state.answer] || []).filter(function (id) { return id !== state.answer; });
+    var wanted = Math.min(3, Math.max(0, state.level - 1));
+    var picks = shuffle(family).slice(0, wanted);
+    var rest = PARTS.filter(function (p) {
+      return p.id !== state.answer && picks.indexOf(p.id) === -1;
+    });
+    picks = picks.concat(shuffle(rest).slice(0, 3 - picks.length));
+    state.options = shuffle(picks.map(partById).concat([partById(state.answer)]));
 
     text(el.caseTag, "CASE " + String(state.caseNumber).padStart(2, "0"));
     text(el.levelPill, "LEVEL " + state.level);
@@ -128,7 +148,7 @@
     if (state.feedbackTimer) clearTimeout(state.feedbackTimer);
     state.running = true; state.locked = false;
     state.timeLeft = 60; state.score = 0; state.combo = 1; state.bestCombo = 1;
-    state.level = 1; state.correctCount = 0; state.lastFault = -1;
+    state.level = 1; state.correctCount = 0; state.attempts = 0; state.lastFault = -1;
     state.caseNumber = 0; state.saved = false;
     if (el.saveScoreBtn) el.saveScoreBtn.disabled = false;
     text(el.saveHint, "");
@@ -153,12 +173,13 @@
   function answer(partId, button) {
     if (!state.running || state.locked || !partId) return;
     state.locked = true;
+    state.attempts += 1;
     var correct = partId === state.answer;
 
     if (correct) {
       var gained = 10 * state.combo;
       state.score += gained;
-      state.combo += 1;
+      state.combo = Math.min(5, state.combo + 1);
       if (state.combo > state.bestCombo) state.bestCombo = state.combo;
       state.correctCount += 1;
       if (state.correctCount % 4 === 0) {
@@ -190,6 +211,14 @@
     }, correct ? 320 : 620);
   }
 
+  function rankFor(score) {
+    if (score >= 500) return "MASTER";
+    if (score >= 300) return "SENIOR";
+    if (score >= 150) return "MECHANIC";
+    if (score >= 50) return "APPRENTICE";
+    return "TRAINEE";
+  }
+
   function endGame() {
     if (!state.running) return;
     state.running = false; state.locked = true;
@@ -200,6 +229,9 @@
     text(el.finalScore, String(state.score));
     text(el.finalLevel, String(state.level));
     text(el.finalCombo, "×" + state.bestCombo);
+    text(el.finalAccuracy, (state.attempts ? Math.round(state.correctCount / state.attempts * 100) : 0) + "%");
+    text(el.finalBikes, String(state.correctCount));
+    text(el.finalRank, rankFor(state.score));
     text(el.saveHint, "");
     if (el.clearBoardBtn) { el.clearBoardBtn.textContent = "Clear"; el.clearBoardBtn.dataset.armed = ""; }
     renderBoard();
@@ -286,8 +318,7 @@
     ["startScreen", "gameScreen", "overScreen", "startBtn", "resetBtn", "playAgainBtn",
      "saveScoreBtn", "clearBoardBtn", "playerName", "saveHint", "timeValue", "scoreValue",
      "comboValue", "levelValue", "timeFill", "caseTag", "levelPill", "symptomText",
-     "feedback", "options", "caseCard", "finalScore", "finalLevel", "finalCombo",
-     "leaderboard"].forEach(function (id) { el[id] = byId(id); });
+     "feedback", "options", "caseCard", "finalScore", "finalLevel", "finalCombo", "finalAccuracy", "finalBikes", "finalRank", "leaderboard"].forEach(function (id) { el[id] = byId(id); });
 
     bind(el.startBtn, "click", startGame);
     bind(el.resetBtn, "click", startGame);
