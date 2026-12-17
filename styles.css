@@ -143,6 +143,15 @@ kbd { background: #0a1526; border: 1px solid var(--line); border-bottom-width: 2
 
 .footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: rgba(159,178,204,0.6); font-size: 11px; margin-top: 20px; padding: 0 4px; }
 
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .option:hover { transform: none; }
+}
+
 @media (max-width: 720px) {
   .start-panel { grid-template-columns: 1fr; }
   .start-art { min-height: 190px; border-left: 0; border-top: 1px solid var(--line); }

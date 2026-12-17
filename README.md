@@ -16,13 +16,13 @@ A bike rolls into the service bay with a customer complaint. Read the symptom, p
 
 ## Run it
 
-Open `index.html` in any modern browser. No build step, no server, no network needed after first load. The demo is deployed as a static site on GitHub Pages.
+Open `index.html` in any modern browser. No build step, no server, no network needed after first load. Live demo: https://nasharjuno-stack.github.io/bengkel-rush/ (GitHub Pages).
 
 ## Tooling / JetBrains usage
 
 - Project configuration for **JetBrains WebStorm** is committed under `.idea/` so the workspace opens with the right HTML/CSS/JS setup.
-- `.junie/` holds the AI-assisted development guidelines used while iterating on the code.
-- WebStorm is the recommended IDE for reviewing and extending this project. The JetBrains trial license is requested after joining the hackathon and will be used for final review before submission; no license key or credential is stored in this repository.
+- `.junie/` holds AI-assisted development guidelines prepared for Junie. They are used once the JetBrains license arrives.
+- Status, stated plainly: the JetBrains trial has been requested after joining the hackathon and the email has not arrived yet. No JetBrains tool has been used for this project so far, and nothing here claims otherwise. Final review in WebStorm/Junie will happen once the license arrives. No license key or credential is stored in this repository.
 
 ## Files
 
@@ -32,7 +32,7 @@ Open `index.html` in any modern browser. No build step, no server, no network ne
 | `styles.css` | Arjuno | Responsive dark workshop UI |
 | `game.js` | Arjuno | Game loop, scoring, leaderboard |
 | `README.md` | Arjuno | Documentation |
-| `.idea/`, `.junie/` | Arjuno | JetBrains tooling evidence |
+| `.idea/`, `.junie/` | Arjuno | JetBrains project configuration (trial requested) |
 | Design assets, QC, video, submission copy | Zemo | Separate ownership |
 
 One file, one author. No credentials, tokens, or trial codes are stored here.

@@ -37,6 +37,7 @@
   var state = {
     running: false, locked: false, timeLeft: 60, score: 0, combo: 1, bestCombo: 1,
     level: 1, correctCount: 0, lastFault: -1, answer: "", options: [],
+    caseNumber: 0, saved: false,
     rafId: 0, lastTick: 0, feedbackTimer: 0
   };
 
@@ -104,6 +105,7 @@
   }
 
   function nextCase() {
+    state.caseNumber += 1;
     var index = Math.floor(Math.random() * FAULTS.length);
     if (index === state.lastFault) index = (index + 1) % FAULTS.length;
     state.lastFault = index;
@@ -113,7 +115,7 @@
     state.options = shuffle(distractors).slice(0, 3).concat([partById(state.answer)]);
     state.options = shuffle(state.options);
 
-    text(el.caseTag, "CASE " + String(state.correctCount + 1).padStart(2, "0"));
+    text(el.caseTag, "CASE " + String(state.caseNumber).padStart(2, "0"));
     text(el.levelPill, "LEVEL " + state.level);
     text(el.symptomText, FAULTS[index].symptom);
     setFeedback("Choose the part that fixes this symptom.", "");
@@ -127,6 +129,9 @@
     state.running = true; state.locked = false;
     state.timeLeft = 60; state.score = 0; state.combo = 1; state.bestCombo = 1;
     state.level = 1; state.correctCount = 0; state.lastFault = -1;
+    state.caseNumber = 0; state.saved = false;
+    if (el.saveScoreBtn) el.saveScoreBtn.disabled = false;
+    text(el.saveHint, "");
     showScreen("game");
     updateHud();
     nextCase();
@@ -234,6 +239,7 @@
   }
 
   function saveScore() {
+    if (state.saved) return;
     var name = (el.playerName ? el.playerName.value : "").trim().replace(/[\u0000-\u001f\u007f]/g, "") || "MECHANIC";
     name = name.slice(0, 10);
     var rows = loadBoard();
@@ -246,6 +252,8 @@
     } catch (err) {
       text(el.saveHint, "Storage unavailable in this browser — score not saved.");
     }
+    state.saved = true;
+    if (el.saveScoreBtn) el.saveScoreBtn.disabled = true;
     renderBoard();
   }
 
