@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Bengkel Rush — a 60-second motorcycle garage mini game. Spot the fault, pick the right part, beat the clock.">
+  <title>Bengkel Rush — 60 Second Garage Challenge</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <main class="shell">
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">🏍️</span>
+        <div>
+          <h1>Bengkel Rush</h1>
+          <p class="tagline">60 seconds. One workshop. Pick the right part, every time.</p>
+        </div>
+      </div>
+      <span class="tool-badge">⚡ Built with JetBrains WebStorm workflow</span>
+    </header>
+
+    <!-- START SCREEN -->
+    <section id="startScreen" class="panel start-panel" aria-labelledby="startTitle">
+      <div class="start-copy">
+        <p class="eyebrow">MINI GAME · CATEGORY 3</p>
+        <h2 id="startTitle">A bike rolls in. The clock is ticking.</h2>
+        <p class="lede">Read the symptom, choose the correct part from four options, and keep your combo alive for 60 seconds. A wrong pick costs you 3 seconds.</p>
+        <div class="rules">
+          <div class="rule"><span class="rule-icon">🎯</span><span><strong>Correct pick</strong><small>+10 points × combo</small></span></div>
+          <div class="rule"><span class="rule-icon">⏱️</span><span><strong>Wrong pick</strong><small>−3 seconds, combo resets</small></span></div>
+          <div class="rule"><span class="rule-icon">📈</span><span><strong>Every 4 picks</strong><small>Level up, +2 seconds</small></span></div>
+          <div class="rule"><span class="rule-icon">🏆</span><span><strong>Local leaderboard</strong><small>Top 5 saved on this device</small></span></div>
+        </div>
+        <button id="startBtn" class="btn btn-primary btn-lg" type="button">Start the shift →</button>
+        <p class="hint">Tip: press <kbd>1</kbd>–<kbd>4</kbd> on your keyboard to answer.</p>
+      </div>
+      <div class="start-art" aria-hidden="true">
+        <div class="gauge"><span class="gauge-needle"></span><span class="gauge-label">RUSH</span></div>
+        <div class="art-caption">SERVICE BAY 01</div>
+      </div>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="gameScreen" class="panel game-panel hidden" aria-labelledby="symptomLabel">
+      <div class="hud">
+        <div class="stat stat-time"><span class="stat-label">TIME</span><strong id="timeValue">60.0s</strong></div>
+        <div class="stat"><span class="stat-label">SCORE</span><strong id="scoreValue">0</strong></div>
+        <div class="stat"><span class="stat-label">COMBO</span><strong id="comboValue">×1</strong></div>
+        <div class="stat"><span class="stat-label">LEVEL</span><strong id="levelValue">1</strong></div>
+      </div>
+      <div class="time-track" aria-hidden="true"><div id="timeFill" class="time-fill"></div></div>
+
+      <div class="case-card">
+        <div class="case-top">
+          <span id="caseTag" class="case-tag">CASE 01</span>
+          <span id="levelPill" class="level-pill">LEVEL 1</span>
+        </div>
+        <p id="symptomLabel" class="case-label">CUSTOMER COMPLAINT</p>
+        <p id="symptomText" class="symptom">Loading the first bike…</p>
+      </div>
+
+      <p id="feedback" class="feedback" role="status" aria-live="polite">Choose the part that fixes this symptom.</p>
+      <div id="options" class="options" aria-label="Answer options"></div>
+      <button id="resetBtn" class="btn btn-ghost" type="button">↺ Restart shift</button>
+    </section>
+
+    <!-- GAME OVER -->
+    <section id="overScreen" class="panel over-panel hidden" aria-labelledby="overTitle">
+      <p class="eyebrow">SHIFT COMPLETE</p>
+      <h2 id="overTitle">Time's up, mechanic.</h2>
+      <div class="result-grid">
+        <div class="result"><span>SCORE</span><strong id="finalScore">0</strong></div>
+        <div class="result"><span>LEVEL</span><strong id="finalLevel">1</strong></div>
+        <div class="result"><span>BEST COMBO</span><strong id="finalCombo">×1</strong></div>
+      </div>
+      <div class="save-row">
+        <label for="playerName">Your name</label>
+        <input id="playerName" type="text" maxlength="10" value="MECHANIC" autocomplete="off" spellcheck="false">
+        <button id="saveScoreBtn" class="btn btn-primary" type="button">Save score</button>
+      </div>
+      <p id="saveHint" class="save-hint" role="status" aria-live="polite"></p>
+      <button id="playAgainBtn" class="btn btn-ghost" type="button">↺ Play again</button>
+
+      <div class="board">
+        <div class="board-head"><h3>🏆 Local leaderboard</h3><button id="clearBoardBtn" class="link-btn" type="button">Clear</button></div>
+        <ol id="leaderboard" class="leaderboard"></ol>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Bengkel Rush · offline after first load · original assets</span>
+      <span>Cloud9 × JetBrains · Sky's The Limit</span>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+# Bengkel Rush
+
+A 60-second motorcycle workshop mini game built for the **Cloud9 × JetBrains: Sky's The Limit** hackathon (Event Mini Game category).
+
+A bike rolls into the service bay with a customer complaint. Read the symptom, pick the correct part from four options, and keep the combo alive before the clock runs out.
+
+## How to play
+
+- 60 seconds per shift.
+- Correct part: **+10 points × current combo**.
+- Wrong part: **−3 seconds**, combo resets to ×1.
+- Every 4 correct picks: level up and **+2 seconds** (capped at 60).
+- Keys `1`–`4` also answer.
+- Scores are saved to a **local leaderboard** (top 5, stored in the browser).
+- Restart and leaderboard clear are one click each; no pop-up dialogs are used.
+
+## Run it
+
+Open `index.html` in any modern browser. No build step, no server, no network needed after first load. The demo is deployed as a static site on GitHub Pages.
+
+## Tooling / JetBrains usage
+
+- Project configuration for **JetBrains WebStorm** is committed under `.idea/` so the workspace opens with the right HTML/CSS/JS setup.
+- `.junie/` holds the AI-assisted development guidelines used while iterating on the code.
+- WebStorm is the recommended IDE for reviewing and extending this project. The JetBrains trial license is requested after joining the hackathon and will be used for final review before submission; no license key or credential is stored in this repository.
+
+## Files
+
+| Path | Author | Purpose |
+| --- | --- | --- |
+| `index.html` | Arjuno | Game layout and screens |
+| `styles.css` | Arjuno | Responsive dark workshop UI |
+| `game.js` | Arjuno | Game loop, scoring, leaderboard |
+| `README.md` | Arjuno | Documentation |
+| `.idea/`, `.junie/` | Arjuno | JetBrains tooling evidence |
+| Design assets, QC, video, submission copy | Zemo | Separate ownership |
+
+One file, one author. No credentials, tokens, or trial codes are stored here.
+
+## License
+
+MIT — see `LICENSE`.
