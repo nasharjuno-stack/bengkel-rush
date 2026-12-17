@@ -15,8 +15,10 @@ A bike rolls into the service bay with a customer complaint. Read the symptom, p
 - The results screen shows score, level, best combo, accuracy, bikes fixed, and a rank from TRAINEE to MASTER.
 - Keys `1`–`4` also answer.
 - Scores are saved to a **local leaderboard** (top 5, stored in the browser); each run can be saved once.
-- Restart and leaderboard clear are one click each; no pop-up dialogs are used.
-- Layout is tuned to fit one screen on 390×844, 360×640, and 320×568 phones.
+- Restart is one click; clearing the leaderboard takes two clicks (the second confirms).
+- If the browser tab is hidden, the clock effectively pauses: animation frames stop, and at most 0.5s is deducted when you come back.
+- No pop-up dialogs are used.
+- The game screen fits one screen on 390×844, 360×640, and 320×568 phones; the start and results screens scroll on shorter phones.
 
 ## Run it
 

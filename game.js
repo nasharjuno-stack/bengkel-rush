@@ -38,15 +38,15 @@
     plug: ["plug", "battery", "wire", "pump", "filter"],
     battery: ["battery", "plug", "wire", "bulb"],
     chain: ["chain", "tire", "brake", "clutch"],
-    brake: ["brake", "tire", "chain"],
+    brake: ["brake", "tire", "chain", "clutch"],
     oil: ["oil", "filter", "rad", "plug"],
-    tire: ["tire", "brake", "chain"],
+    tire: ["tire", "brake", "chain", "clutch"],
     filter: ["filter", "oil", "plug", "pump"],
-    bulb: ["bulb", "battery", "wire"],
+    bulb: ["bulb", "battery", "wire", "plug"],
     wire: ["wire", "battery", "bulb", "plug"],
     pump: ["pump", "filter", "plug", "oil"],
     clutch: ["clutch", "chain", "oil", "tire"],
-    rad: ["rad", "oil", "filter"]
+    rad: ["rad", "oil", "filter", "clutch"]
   };
   var el = {};
   var state = {
@@ -132,7 +132,7 @@
     var rest = PARTS.filter(function (p) {
       return p.id !== state.answer && picks.indexOf(p.id) === -1;
     });
-    picks = picks.concat(shuffle(rest).slice(0, 3 - picks.length));
+    picks = picks.concat(shuffle(rest.map(function (p) { return p.id; })).slice(0, 3 - picks.length));
     state.options = shuffle(picks.map(partById).concat([partById(state.answer)]));
 
     text(el.caseTag, "CASE " + String(state.caseNumber).padStart(2, "0"));
@@ -177,17 +177,18 @@
     var correct = partId === state.answer;
 
     if (correct) {
-      var gained = 10 * state.combo;
+      var multiplier = state.combo;
+      var gained = 10 * multiplier;
       state.score += gained;
-      state.combo = Math.min(5, state.combo + 1);
-      if (state.combo > state.bestCombo) state.bestCombo = state.combo;
+      if (multiplier > state.bestCombo) state.bestCombo = multiplier;
+      state.combo = Math.min(5, multiplier + 1);
       state.correctCount += 1;
       if (state.correctCount % 4 === 0) {
         state.level += 1;
         state.timeLeft = Math.min(60, state.timeLeft + 2);
         setFeedback("Correct! +" + gained + " · Level " + state.level + " · +2s bonus", "good");
       } else {
-        setFeedback("Correct! +" + gained + " points · combo ×" + state.combo, "good");
+        setFeedback("Correct! +" + gained + " points · combo ×" + multiplier, "good");
       }
       if (button) button.classList.add("correct");
     } else {

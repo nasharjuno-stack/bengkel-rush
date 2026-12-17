@@ -109,7 +109,7 @@ kbd { background: #0a1526; border: 1px solid var(--line); border-bottom-width: 2
 .option {
   display: flex; align-items: center; gap: 12px; text-align: left; min-height: 70px;
   background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 14px;
-  padding: 12px 14px; font: inherit; font-weight: 650; cursor: pointer; transition: transform 0.12s, border-color 0.2s, background 0.2s;
+  padding: 12px 14px; font: inherit; font-weight: 650; cursor: pointer; touch-action: manipulation; transition: transform 0.12s, border-color 0.2s, background 0.2s;
 }
 .option:hover { border-color: rgba(52,211,153,0.55); background: #1b3049; transform: translateY(-2px); }
 .option:focus-visible { outline: 3px solid rgba(251,191,36,0.7); outline-offset: 2px; }
